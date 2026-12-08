@@ -1,10 +1,10 @@
 # 3d-graphics-from-scratch
 
-3d-graphics-from-scratch projects 3D vertices to 2D screen space and draws lines between them. It runs on Linux and Windows.
+3d-graphics-from-scratch projects 3D vertices to 2D screen space and draws lines and points. It runs on Linux.
 
 ## Status
 
-Compiles and runs on Linux x86_64 with GCC 16.1.1 and SDL3.
+Works on Linux x86_64 with GCC 16.1.1 and SDL3.
 
 ## Requirements
 
@@ -45,4 +45,4 @@ make
 
 ## How it works
 
-The main loop in main.c:mainloop() calculates the rotation angle based on elapsed time and ROTATIONAL_SPEED_PERCENTAGE. It calls frame() in render.c to clear the buffer and set the draw color. draw_lines() iterates through the phases array. It rotates each 3D point pair around the Y-axis using rotate_x_around_yaxis() and rotate_z_around_yaxis() from project.h. rotate_x_around_yaxis() computes x * cos(angle) - z * sin(angle). project_coordinate() performs perspective projection by dividing the rotated coordinate by the translated Z value. transform_x_coordinate() maps the projection from -1.0..1.0 range to 0..WINDOW_WIDTH pixels. SDL_RenderLine() draws the resulting 2D edge.
+The main loop in main.c:mainloop calculates the rotation angle based on elapsed time and ROTATIONAL_SPEED_PERCENTAGE. It calls frame in render.c to clear the buffer and set the draw color. draw_lines iterates through the phases array. It rotates each 3D point pair around the Y-axis using rotate_x_around_yaxis and rotate_z_around_yaxis from project.h. rotate_x_around_yaxis computes x * cos(angle) - z * sin(angle). project_coordinate performs perspective projection by dividing the rotated coordinate by the translated Z value. transform_x_coordinate maps the projection from -1.0 to 1.0 range to 0 to WINDOW_WIDTH pixels. SDL_RenderLine draws the resulting 2D edge.
