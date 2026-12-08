@@ -15,15 +15,20 @@ Compiles and runs on Linux x86_64 with GCC 16.1.1 and SDL3.
 
 ## Build
 
-```
+```sh
 make
 ```
 
 ## Run
 
-```
+```sh
 ./out
 ```
+
+## Examples
+
+![Render 1](./render_example_1.png)
+![Render 2](./render_example_2.png)
 
 ## Layout
 
