@@ -1,121 +1,41 @@
 # 3d-graphics-from-scratch
 
-A wireframe 3D renderer written in C using SDL3. No OpenGL, no GPU pipeline — just projecting points and drawing lines.
+## What it is
 
-## what it does
+3d-graphics-from-scratch is a C wireframe renderer using SDL3. It reads 3D vertex coordinates and edge index pairs from header files, applies Y-axis rotation and perspective projection, and renders 2D points and lines.
 
-Loads a 3D model from a header file, applies a perspective projection, and renders it as a rotating wireframe in a window. The model spins continuously around the Y axis. There's also an optional Z translation animation if you want the model to drift toward/away from the camera.
+## Status
 
-## installing dependencies
+Builds successfully on Linux x86_64 using GCC and SDL3.
 
-### Linux
+## Requirements
 
-**Arch Linux**
-```
-sudo pacman -S gcc sdl3 make
-```
+- GCC toolchain
+- SDL3 library (`libSDL3`)
+- GNU Make
+- C math library (`libm`)
 
-**Debian / Ubuntu**
-```
-sudo apt install gcc libsdl3-dev make
-```
-
-**Fedora**
-```
-sudo dnf install gcc SDL3-devel make
-```
-
-**openSUSE**
-```
-sudo zypper install gcc libSDL3-devel make
-```
-
-**Gentoo**
-```
-sudo emerge media-libs/libsdl3
-```
-
-**GNU Guix**
-```
-guix shell gcc-toolchain sdl3 make
-```
-No system install needed — just run that before `make` and you're in a shell with everything available.
-
-**NixOS**
-```nix
-# shell.nix
-{ pkgs ? import <nixpkgs> {} }:
-pkgs.mkShell {
-  buildInputs = [ pkgs.gcc pkgs.SDL3 pkgs.gnumake ];
-}
-```
-Then `nix-shell` and run `make` inside it.
-
-### macOS
-
-Install Homebrew if you don't have it, then:
-```
-brew install sdl3
-```
-Xcode command line tools provide `make` and `clang` (which the Makefile will pick up via `gcc`):
-```
-xcode-select --install
-```
-
-### Windows
-
-The easiest path is MSYS2. Download it from msys2.org, then in the MSYS2 MINGW64 shell:
-```
-pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL3 make
-```
-
-## building
+## Build
 
 ```
 make
 ```
 
-The Makefile picks up `GUIX_ENVIRONMENT` automatically if it's set (i.e. inside `guix shell`), otherwise it uses your system paths.
-
-## running
+## Run
 
 ```
 ./out
 ```
 
-Close the window or hit the X button to quit.
+## Layout
 
-## changing the model
-
-Edit `config.h` and change `MODEL_PATH` to whichever header you want:
-
-```c
-#define MODEL_PATH "models/model_suzanne.h"
-```
-
-Then `make clean && make`. The `models/` directory has a bunch of them — nefertiti, buddha, dragon, horse, armadillo, ironman, mario, suzanne, and more.
-
-## configuration
-
-Everything lives in `config.h`:
-
-- `WINDOW_WIDTH` / `WINDOW_HEIGHT` — window size in pixels
-- `FPS` — target frame rate
-- `ROTATIONAL_SPEED_PERCENTAGE` — how fast the model spins
-- `USE_TRANSLATION_ANIMATION` — set to `1U` to enable Z drift
-- `TRANSLATION_SPEED_PERCENTAGE` — speed of the Z drift
-- `STARTING_Z_POS` — initial camera distance
-- `BG_*` / `FG_*` — background and foreground RGBA colors
-
-## model format
-
-Each model header defines `POINT_COUNT`, `PHASE_COUNT`, a `vec_t points[]` array (x/y/z floats), and a `phase_t phases[]` array (pairs of point indices forming edges). If you want to add your own model just follow the same format.
-
-## dependencies
-
-- SDL3
-- libm (standard)
-
-## license
-
-do whatever you want with it
+- `main.c`: Entry point and main event loop.
+- `win.h`, `win.c`: SDL window and renderer setup (`win_t`).
+- `project.h`, `project.c`: Coordinate projection, normalization, and Y-axis rotation.
+- `render.h`, `render.c`: Point and line rendering routines (`frame`, `draw_points`, `draw_lines`).
+- `config.h`: Window resolution, frame rate, colors, animation options, and selected model path.
+- `vector_t.h`: 3D vector structure definition (`vec_t`).
+- `phase_t.h`: Model edge index pair structure definition (`phase_t`).
+- `models/`: Header files defining 3D model vertices and edge phases.
+- `Makefile`: Build rules and compiler flags.
+- `manifest.scm`: Guix package environment specifiers.
